@@ -21,6 +21,33 @@ plugins {
 }
 ```
 
+이후 Gradle로 빌드하게되면 `build/resources/main/git.properties` 파일이 생성됩니다.
+
+```properties
+git.branch=main
+git.build.host=MacBook-Pro.local
+git.build.user.email=cmsong111@naver.com
+git.build.user.name=Namju Kim
+git.build.version=0.0.1-SNAPSHOT
+git.closest.tag.commit.count=
+git.closest.tag.name=
+git.commit.id=8764c86caab23d84f730181aa981773b5ef95b5c
+git.commit.id.abbrev=8764c86
+git.commit.id.describe=
+git.commit.message.full=Update README.md\n
+git.commit.message.short=Update README.md
+git.commit.time=2025-03-24T02\:29\:11+0900
+git.commit.user.email=cmsong111@naver.com
+git.commit.user.name=Namju Kim
+git.dirty=true
+git.remote.origin.url=https\://github.com/cmsong111/Wanted-PreOnBoarding-Backend-Challenge.git
+git.tags=
+git.total.commit.count=49
+```
+
+해당 정보를 Swagger 문서 작성에 활용합니다.
+[OpenAPI 문서 작성](#최종-코드)에서 확인할 수 있습니다.
+
 ## Security Scheme
 
 서버에서 제공하는 API들은 서로 다른 인증을 요구합니다
