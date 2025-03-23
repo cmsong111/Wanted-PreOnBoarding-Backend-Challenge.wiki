@@ -47,6 +47,11 @@ git.total.commit.count=49
 해당 정보를 Swagger 문서 작성에 활용합니다.
 [최종 코드](#최종-코드)에서 확인할 수 있습니다.
 
+### 적용 결과
+
+<img width="750" alt="스크린샷 2025-03-24 오전 3 30 45" src="https://github.com/user-attachments/assets/da3a22dc-807a-4f0d-b279-0c87d7bb0e92" />
+
+
 ## Security Scheme
 
 서버에서 제공하는 API들은 서로 다른 인증을 요구합니다
