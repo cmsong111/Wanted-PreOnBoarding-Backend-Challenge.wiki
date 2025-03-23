@@ -46,7 +46,7 @@ git.total.commit.count=49
 ```
 
 해당 정보를 Swagger 문서 작성에 활용합니다.
-[OpenAPI 문서 작성](#최종-코드)에서 확인할 수 있습니다.
+[#최종-코드](#최종-코드)에서 확인할 수 있습니다.
 
 ## Security Scheme
 
