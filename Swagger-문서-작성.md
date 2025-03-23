@@ -1,4 +1,3 @@
-
 # Open API 문서 작성
 
 프론트엔드에서 사용할 API 문서를 작성하기 위해 Swagger를 적용합니다.
@@ -46,7 +45,7 @@ git.total.commit.count=49
 ```
 
 해당 정보를 Swagger 문서 작성에 활용합니다.
-[#최종-코드](#최종-코드)에서 확인할 수 있습니다.
+[최종 코드](#최종-코드)에서 확인할 수 있습니다.
 
 ## Security Scheme
 
@@ -55,6 +54,10 @@ git.total.commit.count=49
 단순 Get 요청은 인증이 필요 없지만, Post, Patch, Delete 같은 요청은 인증이 필요합니다.
 
 따라서 전역적인 설정이 아닌, 다음과 같이 API 별로 인증 방식을 설정해주는것이 바람직 합니다.
+
+메서드마다 `@SecurityRequirement(name = BEARER_AUTH)` 를 통해 인증 방식을 설정합니다.
+
+SpringDoc 클래스에서 BEARER_AUTH를 상수로 설정해두면, 사용하기 편리합니다.
 
 ```kotlin
 @RestController
@@ -82,9 +85,13 @@ class ArticleController(
 }
 ```
 
-메서드마다 `@SecurityRequirement(name = BEARER_AUTH)` 를 통해 인증 방식을 설정합니다.
+### 적용 결과
 
-SpringDoc 클래스에서 BEARER_AUTH를 상수로 설정해두면, 사용하기 편리합니다.
+다음과 같이 API 마다 다른 인증 방식을 설정할 수 있습니다.
+
+<img width="790" alt="스크린샷 2025-03-24 오전 3 28 20" src="https://github.com/user-attachments/assets/6955dc20-b910-46ba-bb02-40b9c3a57105" />
+
+
 
 # 최종 코드
 
