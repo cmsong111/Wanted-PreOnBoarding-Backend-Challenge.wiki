@@ -1,3 +1,4 @@
+
 # Open API 문서 작성
 
 프론트엔드에서 사용할 API 문서를 작성하기 위해 Swagger를 적용합니다.
@@ -20,7 +21,43 @@ plugins {
 }
 ```
 
+## Security Scheme
 
+서버에서 제공하는 API들은 서로 다른 인증을 요구합니다
+
+단순 Get 요청은 인증이 필요 없지만, Post, Patch, Delete 같은 요청은 인증이 필요합니다.
+
+따라서 전역적인 설정이 아닌, 다음과 같이 API 별로 인증 방식을 설정해주는것이 바람직 합니다.
+
+```kotlin
+@RestController
+@RequestMapping("/api/v1/articles")
+@Tag(name = "3. Article", description = "The article API")
+class ArticleController(
+    private val articleService: ArticleService,
+) {
+    @GetMapping("/{id}")
+    @Operation(summary = "게시글 상세 조회 API")
+    fun getArticle(
+        @PathVariable @Parameter(description = "게시글 ID") id: Long,
+    ): ResponseEntity<ArticleDetailResponse> {
+        TODO("Not yet implemented")
+    }
+
+    @PostMapping(consumes = ["multipart/form-data"])
+    @Operation(summary = "게시글 생성 API")
+    @SecurityRequirement(name = BEARER_AUTH)
+    fun createArticle(
+        @AuthenticationPrincipal authenticatedUser: AuthenticatedUser,
+    ): ResponseEntity<ArticleDetailResponse> {
+        TODO("Not yet implemented")
+    }
+}
+```
+
+메서드마다 `@SecurityRequirement(name = BEARER_AUTH)` 를 통해 인증 방식을 설정합니다.
+
+SpringDoc 클래스에서 BEARER_AUTH를 상수로 설정해두면, 사용하기 편리합니다.
 
 # 최종 코드
 
